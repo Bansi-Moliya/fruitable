@@ -1,0 +1,44 @@
+﻿@model List<fruitable.Models.Product>
+
+@{
+    ViewData["Title"] = "My Orders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">My Orders</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        You have not placed any orders yet.
+    </div>
+}
+else
+{
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-success">
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <img src="@item.Image" width="70" class="rounded" />
+                </td>
+                <td>@item.Name</td>
+                <td>₹@item.Price</td>
+                <td>
+                    <span class="badge bg-success">Delivered</span>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
